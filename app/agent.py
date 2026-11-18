@@ -35,8 +35,31 @@ CHAT_PREFERENCE = (
 )
 
 
+def _check_api_key(api_key: str) -> str:
+    """校验并规范化 API Key，必须在发请求前调用。
+
+    为什么需要：HTTP 头只接受 ASCII。若 Key 里混入中文（最常见的原因是把
+    占位符 `sk-新生成的key` 原样粘贴了进去），httpx 会在
+    value.encode("ascii") 处抛出一个很难懂的 UnicodeEncodeError，
+    错误信息里甚至不会提到"API Key"三个字。
+    """
+    key = (api_key or "").strip()
+    if not key:
+        raise ValueError(
+            "API Key 为空：请传入 --api-key，或先设置环境变量 DEEPSEEK_API_KEY"
+        )
+    if not key.isascii():
+        weird = [c for c in key if not c.isascii()][:3]
+        raise ValueError(
+            f"API Key 里含非 ASCII 字符 {weird!r}，无法放进 HTTP 头。"
+            "常见原因是把占位符（例如 sk-新生成的key）原样粘贴了，请重新填写真实 Key。"
+        )
+    return key
+
+
 def get_models(api_key: str, base_url: str) -> list[str]:
     """向 API 请求当前 Key 支持哪些模型"""
+    api_key = _check_api_key(api_key)
     try:
         client = OpenAI(api_key=api_key, base_url=base_url)
         models = client.models.list()
@@ -164,6 +187,7 @@ def _extract_json(text: str):
 
 
 def generate_plan(root: Path, instruction: str, api_key: str, base_url: str, model_name: str) -> list[dict]:
+    api_key = _check_api_key(api_key)
     client = OpenAI(api_key=api_key, base_url=base_url)
     task_id = str(uuid.uuid4())[:8]
     log_action(task_id, "Agent启动", "开始", f"指令: {instruction}")
@@ -247,6 +271,15 @@ def generate_plan(root: Path, instruction: str, api_key: str, base_url: str, mod
         f"Agent 思考超过 {MAX_STEPS} 步，为了安全已强行终止。"
         "可以换更具体的指令，或缩小范围后重试。"
     )
+
+
+def validate_plan(raw_plan: list[dict], root: Path, task_id: str = "validate") -> list[dict]:
+    """公开入口：给计划逐条打 status，供预检复用。
+
+    为什么要有公开版本：评测脚本、命令行、未来的 Web 端都需要"不改模型、
+    只跑预检"的能力。直接 import 带下划线的私有函数会让耦合变得隐晦。
+    """
+    return _validate_plan(raw_plan, root, task_id)
 
 
 def _validate_plan(raw_plan: list[dict], root: Path, task_id: str) -> list[dict]:
