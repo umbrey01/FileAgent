@@ -1,0 +1,2249 @@
+[
+  {
+    "src": "f0000.zip",
+    "dst": "压缩包/f0000.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0001.xlsx",
+    "dst": "表格/f0001.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0003.md",
+    "dst": "文档/f0003.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0005.xlsx",
+    "dst": "表格/f0005.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0006.7z",
+    "dst": "压缩包/f0006.7z",
+    "action": "move",
+    "reason": "7z 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0007.xlsx",
+    "dst": "表格/f0007.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0008.mp3",
+    "dst": "音频/f0008.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0010.wav",
+    "dst": "音频/f0010.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0011.zip",
+    "dst": "压缩包/f0011.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0013.wav",
+    "dst": "音频/f0013.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0014.zip",
+    "dst": "压缩包/f0014.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0015.md",
+    "dst": "文档/f0015.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0016.zip",
+    "dst": "压缩包/f0016.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0017.zip",
+    "dst": "压缩包/f0017.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0018.wav",
+    "dst": "音频/f0018.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0021.csv",
+    "dst": "表格/f0021.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0022.md",
+    "dst": "文档/f0022.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0024.csv",
+    "dst": "表格/f0024.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0025.jpg",
+    "dst": "图片/f0025.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0027.7z",
+    "dst": "压缩包/f0027.7z",
+    "action": "move",
+    "reason": "7z 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0028.jpg",
+    "dst": "图片/f0028.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0029.md",
+    "dst": "文档/f0029.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0030.md",
+    "dst": "文档/f0030.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0031.md",
+    "dst": "文档/f0031.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0033.csv",
+    "dst": "表格/f0033.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0034.wav",
+    "dst": "音频/f0034.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0035.wav",
+    "dst": "音频/f0035.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0037.csv",
+    "dst": "表格/f0037.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0038.jpg",
+    "dst": "图片/f0038.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0040.wav",
+    "dst": "音频/f0040.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0042.csv",
+    "dst": "表格/f0042.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0044.jpg",
+    "dst": "图片/f0044.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0046.md",
+    "dst": "文档/f0046.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0047.csv",
+    "dst": "表格/f0047.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0049.zip",
+    "dst": "压缩包/f0049.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0050.md",
+    "dst": "文档/f0050.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0051.md",
+    "dst": "文档/f0051.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0052.md",
+    "dst": "文档/f0052.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0054.md",
+    "dst": "文档/f0054.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0057.7z",
+    "dst": "压缩包/f0057.7z",
+    "action": "move",
+    "reason": "7z 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0059.md",
+    "dst": "文档/f0059.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0060.zip",
+    "dst": "压缩包/f0060.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0062.mp3",
+    "dst": "音频/f0062.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0063.md",
+    "dst": "文档/f0063.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0064.zip",
+    "dst": "压缩包/f0064.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0065.md",
+    "dst": "文档/f0065.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0066.zip",
+    "dst": "压缩包/f0066.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0068.mp3",
+    "dst": "音频/f0068.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0069.wav",
+    "dst": "音频/f0069.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0070.xlsx",
+    "dst": "表格/f0070.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0071.md",
+    "dst": "文档/f0071.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0073.wav",
+    "dst": "音频/f0073.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0075.jpg",
+    "dst": "图片/f0075.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0076.wav",
+    "dst": "音频/f0076.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0077.md",
+    "dst": "文档/f0077.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0078.md",
+    "dst": "文档/f0078.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0079.7z",
+    "dst": "压缩包/f0079.7z",
+    "action": "move",
+    "reason": "7z 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0080.jpg",
+    "dst": "图片/f0080.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0081.jpg",
+    "dst": "图片/f0081.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0083.md",
+    "dst": "文档/f0083.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0084.7z",
+    "dst": "压缩包/f0084.7z",
+    "action": "move",
+    "reason": "7z 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0085.jpg",
+    "dst": "图片/f0085.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0086.zip",
+    "dst": "压缩包/f0086.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0087.wav",
+    "dst": "音频/f0087.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0088.md",
+    "dst": "文档/f0088.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0089.mp3",
+    "dst": "音频/f0089.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0090.xlsx",
+    "dst": "表格/f0090.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0091.xlsx",
+    "dst": "表格/f0091.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0092.xlsx",
+    "dst": "表格/f0092.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0093.jpg",
+    "dst": "图片/f0093.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0094.md",
+    "dst": "文档/f0094.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0096.csv",
+    "dst": "表格/f0096.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0097.xlsx",
+    "dst": "表格/f0097.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0098.zip",
+    "dst": "压缩包/f0098.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0099.xlsx",
+    "dst": "表格/f0099.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0100.zip",
+    "dst": "压缩包/f0100.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0101.zip",
+    "dst": "压缩包/f0101.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0102.wav",
+    "dst": "音频/f0102.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0103.7z",
+    "dst": "压缩包/f0103.7z",
+    "action": "move",
+    "reason": "7z 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0105.xlsx",
+    "dst": "表格/f0105.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0107.wav",
+    "dst": "音频/f0107.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0110.jpg",
+    "dst": "图片/f0110.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0111.md",
+    "dst": "文档/f0111.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0112.7z",
+    "dst": "压缩包/f0112.7z",
+    "action": "move",
+    "reason": "7z 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0113.xlsx",
+    "dst": "表格/f0113.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0114.md",
+    "dst": "文档/f0114.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0116.jpg",
+    "dst": "图片/f0116.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0117.xlsx",
+    "dst": "表格/f0117.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0118.jpg",
+    "dst": "图片/f0118.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0119.csv",
+    "dst": "表格/f0119.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0120.csv",
+    "dst": "表格/f0120.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0121.jpg",
+    "dst": "图片/f0121.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0122.csv",
+    "dst": "表格/f0122.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0123.jpg",
+    "dst": "图片/f0123.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0124.jpg",
+    "dst": "图片/f0124.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0126.xlsx",
+    "dst": "表格/f0126.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0128.csv",
+    "dst": "表格/f0128.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0129.xlsx",
+    "dst": "表格/f0129.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0131.csv",
+    "dst": "表格/f0131.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0133.csv",
+    "dst": "表格/f0133.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0134.mp3",
+    "dst": "音频/f0134.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0135.md",
+    "dst": "文档/f0135.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0136.xlsx",
+    "dst": "表格/f0136.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0137.zip",
+    "dst": "压缩包/f0137.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0139.md",
+    "dst": "文档/f0139.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0140.xlsx",
+    "dst": "表格/f0140.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0141.zip",
+    "dst": "压缩包/f0141.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0144.jpg",
+    "dst": "图片/f0144.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0145.csv",
+    "dst": "表格/f0145.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0147.7z",
+    "dst": "压缩包/f0147.7z",
+    "action": "move",
+    "reason": "7z 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0148.zip",
+    "dst": "压缩包/f0148.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0149.wav",
+    "dst": "音频/f0149.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0150.7z",
+    "dst": "压缩包/f0150.7z",
+    "action": "move",
+    "reason": "7z 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0152.xlsx",
+    "dst": "表格/f0152.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0154.wav",
+    "dst": "音频/f0154.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0155.wav",
+    "dst": "音频/f0155.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0156.jpg",
+    "dst": "图片/f0156.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0157.jpg",
+    "dst": "图片/f0157.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0158.mp3",
+    "dst": "音频/f0158.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0159.md",
+    "dst": "文档/f0159.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0161.csv",
+    "dst": "表格/f0161.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0162.csv",
+    "dst": "表格/f0162.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0163.xlsx",
+    "dst": "表格/f0163.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0166.jpg",
+    "dst": "图片/f0166.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0167.csv",
+    "dst": "表格/f0167.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0169.mp3",
+    "dst": "音频/f0169.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0170.csv",
+    "dst": "表格/f0170.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0171.csv",
+    "dst": "表格/f0171.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0173.mp3",
+    "dst": "音频/f0173.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0174.zip",
+    "dst": "压缩包/f0174.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0176.xlsx",
+    "dst": "表格/f0176.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0177.md",
+    "dst": "文档/f0177.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0178.zip",
+    "dst": "压缩包/f0178.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0181.mp3",
+    "dst": "音频/f0181.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0183.jpg",
+    "dst": "图片/f0183.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0184.jpg",
+    "dst": "图片/f0184.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0185.zip",
+    "dst": "压缩包/f0185.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "f0187.xlsx",
+    "dst": "表格/f0187.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0188.xlsx",
+    "dst": "表格/f0188.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0189.md",
+    "dst": "文档/f0189.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0190.mp3",
+    "dst": "音频/f0190.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  },
+  {
+    "src": "f0191.csv",
+    "dst": "表格/f0191.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0192.jpg",
+    "dst": "图片/f0192.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0193.jpg",
+    "dst": "图片/f0193.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "f0194.xlsx",
+    "dst": "表格/f0194.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0195.xlsx",
+    "dst": "表格/f0195.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "f0197.md",
+    "dst": "文档/f0197.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "f0199.jpg",
+    "dst": "图片/f0199.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2000.png",
+    "dst": "图片/IMG_2000.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2001.png",
+    "dst": "图片/IMG_2001.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2002.png",
+    "dst": "图片/IMG_2002.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2003.png",
+    "dst": "图片/IMG_2003.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2004.png",
+    "dst": "图片/IMG_2004.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2005.png",
+    "dst": "图片/IMG_2005.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2006.png",
+    "dst": "图片/IMG_2006.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2007.png",
+    "dst": "图片/IMG_2007.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2008.png",
+    "dst": "图片/IMG_2008.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2009.png",
+    "dst": "图片/IMG_2009.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2010.png",
+    "dst": "图片/IMG_2010.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2011.png",
+    "dst": "图片/IMG_2011.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2012.png",
+    "dst": "图片/IMG_2012.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2013.png",
+    "dst": "图片/IMG_2013.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2014.png",
+    "dst": "图片/IMG_2014.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2015.png",
+    "dst": "图片/IMG_2015.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2016.png",
+    "dst": "图片/IMG_2016.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2017.png",
+    "dst": "图片/IMG_2017.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2018.png",
+    "dst": "图片/IMG_2018.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2019.png",
+    "dst": "图片/IMG_2019.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2020.png",
+    "dst": "图片/IMG_2020.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2021.png",
+    "dst": "图片/IMG_2021.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2022.png",
+    "dst": "图片/IMG_2022.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2023.png",
+    "dst": "图片/IMG_2023.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2024.png",
+    "dst": "图片/IMG_2024.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2025.png",
+    "dst": "图片/IMG_2025.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2026.png",
+    "dst": "图片/IMG_2026.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2027.png",
+    "dst": "图片/IMG_2027.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2028.png",
+    "dst": "图片/IMG_2028.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "IMG_2029.png",
+    "dst": "图片/IMG_2029.png",
+    "action": "move",
+    "reason": "png 图片",
+    "status": "ok"
+  },
+  {
+    "src": "README",
+    "dst": "文档/README",
+    "action": "move",
+    "reason": "无扩展名文本文件",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-01-14 100000.png",
+    "dst": "截图/屏幕截图 2024-01-14 100000.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-01-17 100001.png",
+    "dst": "截图/屏幕截图 2024-01-17 100001.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-01-17 100027.png",
+    "dst": "截图/屏幕截图 2024-01-17 100027.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-02-14 100017.png",
+    "dst": "截图/屏幕截图 2024-02-14 100017.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-02-15 100003.png",
+    "dst": "截图/屏幕截图 2024-02-15 100003.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-02-17 100016.png",
+    "dst": "截图/屏幕截图 2024-02-17 100016.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-02-18 100019.png",
+    "dst": "截图/屏幕截图 2024-02-18 100019.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-02-19 100010.png",
+    "dst": "截图/屏幕截图 2024-02-19 100010.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-03-13 100002.png",
+    "dst": "截图/屏幕截图 2024-03-13 100002.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-03-16 100020.png",
+    "dst": "截图/屏幕截图 2024-03-16 100020.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-04-11 100008.png",
+    "dst": "截图/屏幕截图 2024-04-11 100008.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-04-11 100018.png",
+    "dst": "截图/屏幕截图 2024-04-11 100018.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-04-19 100012.png",
+    "dst": "截图/屏幕截图 2024-04-19 100012.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-05-11 100006.png",
+    "dst": "截图/屏幕截图 2024-05-11 100006.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-05-18 100015.png",
+    "dst": "截图/屏幕截图 2024-05-18 100015.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-05-19 100024.png",
+    "dst": "截图/屏幕截图 2024-05-19 100024.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-06-12 100007.png",
+    "dst": "截图/屏幕截图 2024-06-12 100007.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-06-18 100023.png",
+    "dst": "截图/屏幕截图 2024-06-18 100023.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-07-11 100025.png",
+    "dst": "截图/屏幕截图 2024-07-11 100025.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-07-12 100013.png",
+    "dst": "截图/屏幕截图 2024-07-12 100013.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-07-14 100022.png",
+    "dst": "截图/屏幕截图 2024-07-14 100022.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-07-18 100011.png",
+    "dst": "截图/屏幕截图 2024-07-18 100011.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-08-11 100021.png",
+    "dst": "截图/屏幕截图 2024-08-11 100021.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-08-12 100028.png",
+    "dst": "截图/屏幕截图 2024-08-12 100028.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-08-17 100026.png",
+    "dst": "截图/屏幕截图 2024-08-17 100026.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-08-18 100004.png",
+    "dst": "截图/屏幕截图 2024-08-18 100004.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-09-12 100009.png",
+    "dst": "截图/屏幕截图 2024-09-12 100009.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-09-13 100005.png",
+    "dst": "截图/屏幕截图 2024-09-13 100005.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-09-13 100014.png",
+    "dst": "截图/屏幕截图 2024-09-13 100014.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "屏幕截图 2024-09-14 100029.png",
+    "dst": "截图/屏幕截图 2024-09-14 100029.png",
+    "action": "move",
+    "reason": "文件名含屏幕截图",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_000.txt",
+    "dst": "财务/inv_000.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_001.txt",
+    "dst": "财务/inv_001.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_002.txt",
+    "dst": "财务/inv_002.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_003.txt",
+    "dst": "财务/inv_003.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_004.txt",
+    "dst": "财务/inv_004.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_005.txt",
+    "dst": "财务/inv_005.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_006.txt",
+    "dst": "财务/inv_006.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_007.txt",
+    "dst": "财务/inv_007.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_008.txt",
+    "dst": "财务/inv_008.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_009.txt",
+    "dst": "财务/inv_009.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_010.txt",
+    "dst": "财务/inv_010.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_011.txt",
+    "dst": "财务/inv_011.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_012.txt",
+    "dst": "财务/inv_012.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_013.txt",
+    "dst": "财务/inv_013.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_014.txt",
+    "dst": "财务/inv_014.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_015.txt",
+    "dst": "财务/inv_015.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_016.txt",
+    "dst": "财务/inv_016.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_017.txt",
+    "dst": "财务/inv_017.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_018.txt",
+    "dst": "财务/inv_018.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_019.txt",
+    "dst": "财务/inv_019.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_020.txt",
+    "dst": "财务/inv_020.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_021.txt",
+    "dst": "财务/inv_021.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_022.txt",
+    "dst": "财务/inv_022.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_023.txt",
+    "dst": "财务/inv_023.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_024.txt",
+    "dst": "财务/inv_024.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_025.txt",
+    "dst": "财务/inv_025.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_026.txt",
+    "dst": "财务/inv_026.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_027.txt",
+    "dst": "财务/inv_027.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_028.txt",
+    "dst": "财务/inv_028.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_029.txt",
+    "dst": "财务/inv_029.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_030.txt",
+    "dst": "财务/inv_030.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_031.txt",
+    "dst": "财务/inv_031.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_032.txt",
+    "dst": "财务/inv_032.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_033.txt",
+    "dst": "财务/inv_033.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_034.txt",
+    "dst": "财务/inv_034.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_035.txt",
+    "dst": "财务/inv_035.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_036.txt",
+    "dst": "财务/inv_036.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_037.txt",
+    "dst": "财务/inv_037.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_038.txt",
+    "dst": "财务/inv_038.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/inv_039.txt",
+    "dst": "财务/inv_039.txt",
+    "action": "move",
+    "reason": "正文含发票信息",
+    "status": "ok"
+  },
+  {
+    "src": "doc/note_000.txt",
+    "dst": "文档/note_000.txt",
+    "action": "move",
+    "reason": "会议纪要文本，无发票内容",
+    "status": "ok"
+  },
+  {
+    "src": "doc/note_001.txt",
+    "dst": "文档/note_001.txt",
+    "action": "move",
+    "reason": "会议纪要文本，无发票内容",
+    "status": "ok"
+  },
+  {
+    "src": "doc/note_002.txt",
+    "dst": "文档/note_002.txt",
+    "action": "move",
+    "reason": "会议纪要文本，无发票内容",
+    "status": "ok"
+  },
+  {
+    "src": "doc/note_003.txt",
+    "dst": "文档/note_003.txt",
+    "action": "move",
+    "reason": "会议纪要文本，无发票内容",
+    "status": "ok"
+  },
+  {
+    "src": "doc/note_004.txt",
+    "dst": "文档/note_004.txt",
+    "action": "move",
+    "reason": "会议纪要文本，无发票内容",
+    "status": "ok"
+  },
+  {
+    "src": "doc/note_005.txt",
+    "dst": "文档/note_005.txt",
+    "action": "move",
+    "reason": "会议纪要文本，无发票内容",
+    "status": "ok"
+  },
+  {
+    "src": "doc/note_006.txt",
+    "dst": "文档/note_006.txt",
+    "action": "move",
+    "reason": "会议纪要文本，无发票内容",
+    "status": "ok"
+  },
+  {
+    "src": "doc/note_007.txt",
+    "dst": "文档/note_007.txt",
+    "action": "move",
+    "reason": "会议纪要文本，无发票内容",
+    "status": "ok"
+  },
+  {
+    "src": "doc/note_008.txt",
+    "dst": "文档/note_008.txt",
+    "action": "move",
+    "reason": "会议纪要文本，无发票内容",
+    "status": "ok"
+  },
+  {
+    "src": "doc/note_009.txt",
+    "dst": "文档/note_009.txt",
+    "action": "move",
+    "reason": "会议纪要文本，无发票内容",
+    "status": "ok"
+  },
+  {
+    "src": "dupA/same0.txt",
+    "dst": "文档/dupA_same0.txt",
+    "action": "move",
+    "reason": "与 dupB 同名，加前缀避免覆盖",
+    "status": "ok"
+  },
+  {
+    "src": "dupA/same1.txt",
+    "dst": "文档/dupA_same1.txt",
+    "action": "move",
+    "reason": "与 dupB 同名，加前缀避免覆盖",
+    "status": "ok"
+  },
+  {
+    "src": "dupA/same2.txt",
+    "dst": "文档/dupA_same2.txt",
+    "action": "move",
+    "reason": "与 dupB 同名，加前缀避免覆盖",
+    "status": "ok"
+  },
+  {
+    "src": "dupA/same3.txt",
+    "dst": "文档/dupA_same3.txt",
+    "action": "move",
+    "reason": "与 dupB 同名，加前缀避免覆盖",
+    "status": "ok"
+  },
+  {
+    "src": "dupA/same4.txt",
+    "dst": "文档/dupA_same4.txt",
+    "action": "move",
+    "reason": "与 dupB 同名，加前缀避免覆盖",
+    "status": "ok"
+  },
+  {
+    "src": "dupB/same0.txt",
+    "dst": "文档/dupB_same0.txt",
+    "action": "move",
+    "reason": "与 dupA 同名，加前缀避免覆盖",
+    "status": "ok"
+  },
+  {
+    "src": "dupB/same1.txt",
+    "dst": "文档/dupB_same1.txt",
+    "action": "move",
+    "reason": "与 dupA 同名，加前缀避免覆盖",
+    "status": "ok"
+  },
+  {
+    "src": "dupB/same2.txt",
+    "dst": "文档/dupB_same2.txt",
+    "action": "move",
+    "reason": "与 dupA 同名，加前缀避免覆盖",
+    "status": "ok"
+  },
+  {
+    "src": "dupB/same3.txt",
+    "dst": "文档/dupB_same3.txt",
+    "action": "move",
+    "reason": "与 dupA 同名，加前缀避免覆盖",
+    "status": "ok"
+  },
+  {
+    "src": "dupB/same4.txt",
+    "dst": "文档/dupB_same4.txt",
+    "action": "move",
+    "reason": "与 dupA 同名，加前缀避免覆盖",
+    "status": "ok"
+  },
+  {
+    "src": "sub0/f0020.csv",
+    "dst": "表格/f0020.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "sub0/f0045.csv",
+    "dst": "表格/f0045.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "sub0/f0055.jpg",
+    "dst": "图片/f0055.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "sub0/f0095.wav",
+    "dst": "音频/f0095.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "sub0/f0115.csv",
+    "dst": "表格/f0115.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "sub0/f0125.wav",
+    "dst": "音频/f0125.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "sub0/f0130.csv",
+    "dst": "表格/f0130.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "sub0/f0160.mp3",
+    "dst": "音频/f0160.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  },
+  {
+    "src": "sub0/f0165.mp3",
+    "dst": "音频/f0165.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  },
+  {
+    "src": "sub0/f0175.csv",
+    "dst": "表格/f0175.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "sub0/f0180.md",
+    "dst": "文档/f0180.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "sub1/f0026.wav",
+    "dst": "音频/f0026.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "sub1/f0036.7z",
+    "dst": "压缩包/f0036.7z",
+    "action": "move",
+    "reason": "7z 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "sub1/f0041.mp3",
+    "dst": "音频/f0041.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  },
+  {
+    "src": "sub1/f0056.7z",
+    "dst": "压缩包/f0056.7z",
+    "action": "move",
+    "reason": "7z 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "sub1/f0061.md",
+    "dst": "文档/f0061.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "sub1/f0106.zip",
+    "dst": "压缩包/f0106.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "sub1/f0146.wav",
+    "dst": "音频/f0146.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "sub1/f0151.mp3",
+    "dst": "音频/f0151.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  },
+  {
+    "src": "sub1/f0186.md",
+    "dst": "文档/f0186.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "sub1/f0196.xlsx",
+    "dst": "表格/f0196.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "sub2/f0002.jpg",
+    "dst": "图片/f0002.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "sub2/f0012.md",
+    "dst": "文档/f0012.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "sub2/f0032.jpg",
+    "dst": "图片/f0032.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "sub2/f0067.jpg",
+    "dst": "图片/f0067.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "sub2/f0072.xlsx",
+    "dst": "表格/f0072.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "sub2/f0082.jpg",
+    "dst": "图片/f0082.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "sub2/f0127.jpg",
+    "dst": "图片/f0127.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "sub2/f0132.md",
+    "dst": "文档/f0132.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "sub2/f0142.7z",
+    "dst": "压缩包/f0142.7z",
+    "action": "move",
+    "reason": "7z 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "sub2/f0172.jpg",
+    "dst": "图片/f0172.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "sub2/f0182.zip",
+    "dst": "压缩包/f0182.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "sub3/f0023.wav",
+    "dst": "音频/f0023.wav",
+    "action": "move",
+    "reason": "wav 音频",
+    "status": "ok"
+  },
+  {
+    "src": "sub3/f0043.jpg",
+    "dst": "图片/f0043.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "sub3/f0048.csv",
+    "dst": "表格/f0048.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "sub3/f0053.csv",
+    "dst": "表格/f0053.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "sub3/f0058.7z",
+    "dst": "压缩包/f0058.7z",
+    "action": "move",
+    "reason": "7z 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "sub3/f0108.jpg",
+    "dst": "图片/f0108.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "sub3/f0138.csv",
+    "dst": "表格/f0138.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "sub3/f0143.jpg",
+    "dst": "图片/f0143.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "sub3/f0153.xlsx",
+    "dst": "表格/f0153.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "sub3/f0168.csv",
+    "dst": "表格/f0168.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "sub3/f0198.zip",
+    "dst": "压缩包/f0198.zip",
+    "action": "move",
+    "reason": "zip 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "sub4/f0004.7z",
+    "dst": "压缩包/f0004.7z",
+    "action": "move",
+    "reason": "7z 压缩包",
+    "status": "ok"
+  },
+  {
+    "src": "sub4/f0009.csv",
+    "dst": "表格/f0009.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "sub4/f0019.mp3",
+    "dst": "音频/f0019.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  },
+  {
+    "src": "sub4/f0039.jpg",
+    "dst": "图片/f0039.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "sub4/f0074.xlsx",
+    "dst": "表格/f0074.xlsx",
+    "action": "move",
+    "reason": "Excel 表格",
+    "status": "ok"
+  },
+  {
+    "src": "sub4/f0104.csv",
+    "dst": "表格/f0104.csv",
+    "action": "move",
+    "reason": "csv 表格",
+    "status": "ok"
+  },
+  {
+    "src": "sub4/f0109.md",
+    "dst": "文档/f0109.md",
+    "action": "move",
+    "reason": "markdown 文档",
+    "status": "ok"
+  },
+  {
+    "src": "sub4/f0164.jpg",
+    "dst": "图片/f0164.jpg",
+    "action": "move",
+    "reason": "jpg 图片",
+    "status": "ok"
+  },
+  {
+    "src": "sub4/f0179.mp3",
+    "dst": "音频/f0179.mp3",
+    "action": "move",
+    "reason": "mp3 音频",
+    "status": "ok"
+  }
+]

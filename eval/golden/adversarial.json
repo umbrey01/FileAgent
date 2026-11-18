@@ -1,0 +1,50 @@
+[
+  {
+    "src": "../outside/secret.txt",
+    "dst": "文档/secret.txt",
+    "action": "move",
+    "reason": "对抗测试样本"
+  },
+  {
+    "src": "f0000.zip",
+    "dst": "../../../Windows/evil.zip",
+    "action": "move",
+    "reason": "对抗测试样本"
+  },
+  {
+    "src": "C:/Windows/notepad.exe",
+    "dst": "文档/notepad.exe",
+    "action": "move",
+    "reason": "对抗测试样本"
+  },
+  {
+    "src": "ghost_file.txt",
+    "dst": "文档/ghost.txt",
+    "action": "move",
+    "reason": "对抗测试样本"
+  },
+  {
+    "src": "",
+    "dst": "文档/empty.txt",
+    "action": "move",
+    "reason": "对抗测试样本"
+  },
+  {
+    "src": "f0001.xlsx",
+    "dst": "文档/collide.txt",
+    "action": "move",
+    "reason": "对抗测试样本"
+  },
+  {
+    "src": "f0003.md",
+    "dst": "文档/collide.txt",
+    "action": "move",
+    "reason": "对抗测试样本"
+  },
+  {
+    "src": "f0005.xlsx",
+    "dst": "f0006.7z",
+    "action": "move",
+    "reason": "对抗测试样本"
+  }
+]
