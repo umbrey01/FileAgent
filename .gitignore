@@ -22,3 +22,7 @@ build/
 # 评测产物（可重新生成，不入库）
 eval/tmp/
 eval/plans/
+
+
+# 与本项目无关：AstrBot 的配置与模板残留，含密钥字段
+data/
