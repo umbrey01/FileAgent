@@ -1,7 +1,21 @@
 [project]
 name = "pythonproject"
 version = "0.1.0"
+description = "用自然语言整理本地文件：模型只出计划，人批准后代码才动盘"
+readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.13"
+authors = [{ name = "龙天仪" }]
+keywords = ["llm", "agent", "file-organizer", "function-calling", "evaluation"]
 dependencies = [
     "openai>=3.46.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/umbrey01/FileAgent"
+
+# 仅在开发和测试时需要（PEP 735 dependency-groups，uv 原生支持）
+[dependency-groups]
+dev = [
+    "pytest>=8",
 ]

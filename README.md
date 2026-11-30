@@ -151,15 +151,15 @@ python eval/run_eval.py --root eval/tmp/dataset_v2 --labels eval/labels_v2.json 
 
 ### 1. 环境准备
 
-确保已安装 Python 3.10+。
+确保已安装 Python 3.13+（版本下限由 `pyproject.toml` 的 `requires-python` 决定）。
 
 ```bash
 git clone https://github.com/umbrey01/FileAgent.git
 cd FileAgent
 
-# 安装依赖（推荐 uv，也可 pip）
+# 安装依赖（推荐 uv）
 uv sync
-# 或 pip install -r requirements.txt
+# 或用 pip：pip install openai
 ```
 
 ### 2. 运行
@@ -178,3 +178,9 @@ python -m app.main
 
 - [docs/RETROSPECTIVE.md](docs/RETROSPECTIVE.md) —— 复盘报告：问题清单、重构过程、两次数据泄漏的排查与修正、未解决的缺口
 - [eval/README.md](eval/README.md) —— 评测工具的使用说明与指标定义
+
+---
+
+## 许可证
+
+MIT（见 [LICENSE](LICENSE)）。
