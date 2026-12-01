@@ -1,15 +1,26 @@
 @echo off
-chcp 65001 >nul
+rem One-click launcher for FileAgent (Windows).
+rem
+rem Keep this file ASCII-only with CRLF line endings.
+rem cmd.exe parses .bat with the ANSI codepage, so UTF-8 Chinese turns into
+rem garbage and can corrupt the following lines. LF-only endings also break
+rem parsing. Both produce errors like: "ython.exe" start.py is not recognized.
+rem
+rem No parenthesized if-blocks on purpose: goto is the most robust form.
+
 cd /d "%~dp0"
 
-if exist ".venv\Scripts\python.exe" (
-    ".venv\Scripts\python.exe" start.py %*
-) else (
-    python start.py %*
-)
+if exist ".venv\Scripts\python.exe" goto run_venv
+python start.py %*
+goto report
 
-if errorlevel 1 (
-    echo.
-    echo 启动失败，按任意键关闭窗口...
-    pause >nul
-)
+:run_venv
+".venv\Scripts\python.exe" start.py %*
+
+:report
+if not errorlevel 1 goto end
+echo.
+echo Startup failed. Press any key to close this window...
+pause >nul
+
+:end
