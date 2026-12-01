@@ -209,6 +209,7 @@ python eval/run_eval.py --root eval/tmp/dataset_v2 --labels eval/labels_v2.json 
 - 当前无撤销机制，建议只在可重新生成的目录上使用
 - **服务端没有鉴权**：任何能访问端口的人都能创建任务并让它移动文件，仅适合本机或内网使用；公网部署前必须加认证与 HTTPS
 - **任务队列在进程内存里**：重启会丢失正在规划或执行的任务，数据库状态会停在 `planning` / `executing`，需要人工清理（缺少僵尸任务回收）
+- **容器内只能整理挂载进来的目录**：容器看不到宿主机的完整文件系统，需要按 `docker-compose.yml` 里的方式挂载
 
 ---
 
@@ -248,6 +249,39 @@ python -m app.main
 两者都必须在项目根目录以模块方式启动（`app` 是包，直接 `python app/main.py` 会报 `ModuleNotFoundError: No module named 'app'`）。
 
 首次启动不需要手动初始化数据库 —— 建表在服务启动时自动完成；桌面版则在第一次写审计日志时完成。
+
+### 3. 用 Docker 运行
+
+```bash
+docker compose up -d --build
+```
+
+打开 http://127.0.0.1:8000 。停止：
+
+```bash
+docker compose down      # 停容器，./data 里的数据库保留
+```
+
+| 项 | 值 |
+|---|---|
+| 镜像大小 | 271 MB（多阶段构建，uv 与编译工具不进最终镜像） |
+| 运行用户 | `appuser`（uid 1000），非 root |
+| 健康检查 | 每 30 秒探测 `/health`，连续失败会被标记为 unhealthy |
+| 数据持久化 | `./data` 挂载到 `/data`，容器删了重建数据仍在 |
+
+⚠️ **容器里只能看到挂载进去的目录。**
+
+这是容器化最容易被忽略的一点：在页面里填 `D:/Downloads` 是找不到的，
+因为那个路径在容器里不存在。正确做法是把宿主机目录挂进去，再填**容器内**的路径：
+
+```yaml
+# docker-compose.yml
+volumes:
+  - ./data:/data
+  - D:/Downloads:/files      # 宿主机 → 容器
+```
+
+然后在页面里填 `/files`。这同时也是容器的安全边界：没挂载的目录，容器根本看不见。
 
 ---
 

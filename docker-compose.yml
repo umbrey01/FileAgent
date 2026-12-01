@@ -1,0 +1,34 @@
+# Docker Compose：把「怎么构建」和「怎么运行」写成声明式配置。
+#
+# 好处不只是少敲几个参数：
+#   - 端口、卷、环境变量都记录在版本库里，换台机器 `docker compose up` 就能跑
+#   - 以后要加 PostgreSQL，只在这里加一个 service，不用改应用代码
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fileagent:dev
+    container_name: fileagent-api
+
+    # 宿主机 8000 → 容器 8000
+    # 左边是宿主机端口：改它能避免和本机已有的服务冲突
+    ports:
+      - "8000:8000"
+
+    environment:
+      # 数据库落在卷里，容器删了重建数据还在
+      AGENT_DB: /data/agent.db
+      # 从宿主机环境变量透传；没设就是空字符串，此时页面里填 Key 也能用
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+
+    volumes:
+      # 绑定挂载：把宿主机 ./data 映射到容器 /data
+      # 这是「容器无状态、数据在宿主」的标准做法
+      - ./data:/data
+
+    # 进程挂了自动重启；手动 docker compose stop 的不会重启
+    restart: unless-stopped
+
+    # healthcheck 已在 Dockerfile 里定义，compose 会继承，不用重复写

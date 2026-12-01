@@ -1,0 +1,27 @@
+# 构建上下文里要排除的东西。
+# 不加这个文件，docker build 会把 .venv 整个传给守护进程（几十万文件、几百 MB），
+# 构建慢，而且缓存会经常失效。
+
+.git
+.gitignore
+.idea
+.venv
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 测试与文档：运行时用不到
+tests/
+docs/
+eval/
+
+# 本地生成物
+build/
+dist/
+*.spec
+agent.db
+*.db-wal
+*.db-shm
+*.db-journal
+data/

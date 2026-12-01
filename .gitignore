@@ -30,5 +30,5 @@ eval/tmp/
 eval/plans/
 
 
-# 与本项目无关：AstrBot 的配置与模板残留，含密钥字段
+# 运行时数据：Docker 卷（SQLite 数据库）与本地生成的临时文件
 data/
