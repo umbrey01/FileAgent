@@ -1,0 +1,7 @@
+# Shell 脚本必须保持 LF。
+# 如果被 Windows 的 autocrlf 转成 CRLF，在 Linux/macOS 上会报
+#   bash: ./start.sh: /usr/bin/env: bad interpreter: No such file or directory
+*.sh text eol=lf
+
+# Windows 批处理反之，必须是 CRLF
+*.bat text eol=crlf

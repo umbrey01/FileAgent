@@ -215,6 +215,24 @@ python eval/run_eval.py --root eval/tmp/dataset_v2 --labels eval/labels_v2.json 
 
 ## 快速开始
 
+最快的路径是一条命令：
+
+```bash
+python start.py
+```
+
+它会自动判断该用本地虚拟环境还是容器，等 `/health` 真正就绪后才打开浏览器，
+并把该访问的地址打印出来。Windows 下也可以直接双击 `start.bat`。
+
+| 参数 | 作用 |
+|---|---|
+| `--docker` | 强制用容器（可复现，首次需构建） |
+| `--local` | 强制本地运行 |
+| `--port 8001` | 换端口 |
+| `--no-browser` | 不自动打开浏览器 |
+
+下面是手动分步的方式。
+
 ### 1. 环境准备
 
 确保已安装 Python 3.13+（版本下限由 `pyproject.toml` 的 `requires-python` 决定）。
