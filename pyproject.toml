@@ -8,7 +8,9 @@ requires-python = ">=3.13"
 authors = [{ name = "龙天仪" }]
 keywords = ["llm", "agent", "file-organizer", "function-calling", "evaluation"]
 dependencies = [
+    "fastapi>=0.165.0",
     "openai>=3.46.0",
+    "uvicorn[standard]>=0.55.0",
 ]
 
 [project.urls]
@@ -17,5 +19,6 @@ Homepage = "https://github.com/umbrey01/FileAgent"
 # 仅在开发和测试时需要（PEP 735 dependency-groups，uv 原生支持）
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
     "pytest>=8",
 ]

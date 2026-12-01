@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileAgent · 自然语言整理文件</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --panel-2: #1e222b;
+    --border: #2a2f3a;
+    --text: #e6e9ef;
+    --muted: #8b93a7;
+    --accent: #4c8dff;
+    --ok: #3fb950;
+    --warn: #d29922;
+    --err: #f85149;
+    --mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  header {
+    padding: 16px 24px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: .3px; }
+  header span { color: var(--muted); font-size: 12.5px; }
+
+  main {
+    display: grid; grid-template-columns: 340px 1fr; gap: 16px;
+    padding: 16px 24px 40px; align-items: start;
+  }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px;
+  }
+  .panel h2 {
+    margin: 0 0 12px; font-size: 12px; font-weight: 600;
+    color: var(--muted); text-transform: uppercase; letter-spacing: .8px;
+  }
+
+  label { display: block; font-size: 12.5px; color: var(--muted); margin: 12px 0 5px; }
+  input, textarea, select {
+    width: 100%; background: var(--panel-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 8px 10px; font: inherit; outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 88px; }
+  input.path, .mono { font-family: var(--mono); font-size: 12.5px; }
+
+  .check-row { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+  .check-row input[type="checkbox"] { width: auto; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .check-row label { margin: 0; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+
+  .btn-row { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  button {
+    flex: 1; min-width: 96px; padding: 9px 12px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--panel-2);
+    color: var(--text); font: inherit; font-weight: 500; cursor: pointer;
+    transition: filter .15s, opacity .15s;
+  }
+  button:hover:not(:disabled) { filter: brightness(1.25); }
+  button:disabled { opacity: .38; cursor: not-allowed; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { color: var(--err); }
+
+  .hint { color: var(--muted); font-size: 12px; margin-top: 10px; }
+  .hint code { font-family: var(--mono); background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+
+  /* ---- 状态区 ---- */
+  .status-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--muted);
+  }
+  .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .badge.pending, .badge.planning, .badge.executing { color: var(--accent); border-color: rgba(76,141,255,.35); }
+  .badge.planned { color: var(--warn); border-color: rgba(210,153,34,.35); }
+  .badge.done { color: var(--ok); border-color: rgba(63,185,80,.35); }
+  .badge.failed { color: var(--err); border-color: rgba(248,81,73,.35); }
+  .badge.cancelled { color: var(--muted); }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-top: 14px; }
+  .stat { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; }
+  .stat b { display: block; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 11.5px; color: var(--muted); }
+  .stat.ok b { color: var(--ok); }
+  .stat.warn b { color: var(--warn); }
+  .stat.err b { color: var(--err); }
+
+  .bar { height: 5px; background: var(--panel-2); border-radius: 999px; overflow: hidden; margin-top: 14px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+
+  .error-box {
+    margin-top: 14px; padding: 10px 12px; border-radius: 8px; font-size: 13px;
+    background: rgba(248,81,73,.08); border: 1px solid rgba(248,81,73,.3);
+    color: #ffb3ae; font-family: var(--mono); white-space: pre-wrap; word-break: break-word;
+  }
+
+  /* ---- 表格 ---- */
+  .toolbar { display: flex; gap: 6px; align-items: center; margin: 16px 0 10px; flex-wrap: wrap; }
+  .toolbar .spacer { flex: 1; }
+  .tab {
+    padding: 4px 11px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
+    border: 1px solid var(--border); background: transparent; color: var(--muted);
+    flex: 0 0 auto; min-width: 0;
+  }
+  .tab.active { background: var(--panel-2); color: var(--text); border-color: #3a4150; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 500; background: var(--panel-2); position: sticky; top: 0; }
+  tr:last-child td { border-bottom: 0; }
+  td.src, td.dst { font-family: var(--mono); max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  td.seq { color: var(--muted); font-variant-numeric: tabular-nums; width: 46px; }
+  .tag { font-size: 11.5px; padding: 1px 7px; border-radius: 4px; white-space: nowrap; }
+  .tag.ok { color: var(--ok); background: rgba(63,185,80,.12); }
+  .tag.conflict { color: var(--warn); background: rgba(210,153,34,.12); }
+  .tag.error { color: var(--err); background: rgba(248,81,73,.12); }
+
+  .pager { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+  .pager button { flex: 0 0 auto; min-width: 64px; padding: 5px 10px; font-size: 12.5px; }
+
+  /* ---- 日志 ---- */
+  #log {
+    margin-top: 14px; height: 132px; overflow-y: auto; font-family: var(--mono); font-size: 12px;
+    background: #0b0d11; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px;
+    color: var(--muted); white-space: pre-wrap; word-break: break-all;
+  }
+  #log .t { color: #4d5468; }
+  #log .ok { color: var(--ok); }
+  #log .err { color: var(--err); }
+  .empty { padding: 40px 16px; text-align: center; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>FileAgent</h1>
+  <span>用自然语言整理本地文件 · 模型只出计划，你批准后才动手</span>
+</header>
+
+<main>
+  <!-- ============ 左：输入 ============ -->
+  <section class="panel">
+    <h2>新建任务</h2>
+
+    <label for="root">根目录（绝对路径）</label>
+    <input id="root" class="path" placeholder="D:\Downloads" autocomplete="off">
+
+    <label for="instruction">指令</label>
+    <textarea id="instruction" placeholder="把图片按截图和照片分开，文档按类型归档，压缩包集中放一起"></textarea>
+
+    <label for="model">模型</label>
+    <input id="model" class="path" list="models" value="deepseek-chat" autocomplete="off">
+    <datalist id="models">
+      <option value="deepseek-chat">
+      <option value="deepseek-reasoner">
+      <option value="gpt-4o-mini">
+    </datalist>
+
+    <label for="api-key">API Key<span id="key-hint"></span></label>
+    <input id="api-key" class="path" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false">
+    <div class="check-row">
+      <input id="remember-key" type="checkbox">
+      <label for="remember-key">记住（仅存在本浏览器）</label>
+    </div>
+
+    <div class="btn-row">
+      <button id="btn-create" class="primary">生成方案</button>
+    </div>
+
+    <p class="hint">
+      Key 只随本次请求发送，<b>不写入数据库、不进日志</b>；勾选「记住」会存在本浏览器的 localStorage 里。
+    </p>
+
+    <p class="hint" style="margin-top:6px">
+      模型只能调用 <code>list_files</code> 和 <code>read_file</code>，无法写盘。
+      移动发生在你点「批准并执行」之后。
+    </p>
+
+    <div class="btn-row">
+      <button id="btn-execute" disabled>批准并执行</button>
+      <button id="btn-cancel" class="danger" disabled>取消</button>
+    </div>
+
+    <label>日志</label>
+    <div id="log"></div>
+  </section>
+
+  <!-- ============ 右：状态 + 计划 ============ -->
+  <section class="panel">
+    <h2>任务状态</h2>
+
+    <div class="status-line">
+      <span id="badge" class="badge pending">等待创建</span>
+      <span id="task-id" class="mono" style="color:var(--muted);font-size:12px"></span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="s-total">—</b><span>计划条目</span></div>
+      <div class="stat ok"><b id="s-ok">—</b><span>可执行</span></div>
+      <div class="stat warn"><b id="s-conflict">—</b><span>冲突</span></div>
+      <div class="stat err"><b id="s-error">—</b><span>错误</span></div>
+      <div class="stat"><b id="s-done">—</b><span>已执行</span></div>
+    </div>
+
+    <div class="bar"><i id="progress"></i></div>
+
+    <div id="error-box"></div>
+
+    <div class="toolbar" id="toolbar" style="display:none">
+      <button class="tab active" data-status="">全部</button>
+      <button class="tab" data-status="ok">可执行</button>
+      <button class="tab" data-status="conflict">冲突</button>
+      <button class="tab" data-status="error">错误</button>
+      <span class="spacer"></span>
+      <span id="page-info" style="color:var(--muted);font-size:12.5px"></span>
+    </div>
+
+    <div class="table-wrap" id="table-wrap">
+      <div class="empty">还没有任务。在左侧填好根目录和指令，点「生成方案」。</div>
+    </div>
+
+    <div class="pager" id="pager" style="display:none">
+      <button id="btn-prev">上一页</button>
+      <button id="btn-next">下一页</button>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+const API = "/api";
+const PAGE_SIZE = 50;
+const TERMINAL = ["done", "failed", "cancelled"];
+
+const state = {
+  taskId: null,
+  timer: null,
+  lastStatus: null,
+  filter: "",
+  offset: 0,
+  total: 0,
+};
+
+const $ = (id) => document.getElementById(id);
+
+/* ---------------- 工具 ---------------- */
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
+}
+
+function errText(detail) {
+  if (detail == null) return "未知错误";
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) {
+    return detail.map((d) => `${(d.loc || []).slice(1).join(".") || "body"}: ${d.msg}`).join("\n");
+  }
+  return JSON.stringify(detail);
+}
+
+function log(msg, kind) {
+  const box = $("log");
+  const t = new Date().toLocaleTimeString("zh-CN", { hour12: false });
+  const line = document.createElement("div");
+  line.innerHTML = `<span class="t">${t}</span>  <span class="${kind || ""}">${esc(msg)}</span>`;
+  box.appendChild(line);
+  box.scrollTop = box.scrollHeight;
+}
+
+async function api(path, options) {
+  const resp = await fetch(API + path, options);
+  let data = null;
+  try { data = await resp.json(); } catch (_) { /* 空响应 */ }
+  if (!resp.ok) throw new Error(errText(data && data.detail));
+  return data;
+}
+
+/* ---------------- 渲染 ---------------- */
+
+const STATUS_TEXT = {
+  pending: "等待开始", planning: "生成方案中…", planned: "待批准",
+  executing: "执行中…", done: "已完成", failed: "失败", cancelled: "已取消",
+};
+
+function renderTask(task) {
+  const badge = $("badge");
+  badge.className = "badge " + task.status;
+  badge.textContent = STATUS_TEXT[task.status] || task.status;
+  $("task-id").textContent = task.id;
+
+  const stats = task.stats || {};
+  const counts = task.counts || {};
+  const total = counts.planned ?? stats.total ?? 0;
+
+  $("s-total").textContent = total || "—";
+  $("s-ok").textContent = counts.ok ?? stats.ok ?? "—";
+  $("s-conflict").textContent = counts.conflict ?? stats.conflict ?? "—";
+  $("s-error").textContent = counts.error ?? stats.error ?? "—";
+  $("s-done").textContent = stats.done ?? "—";
+
+  // 进度条：规划阶段 0，执行阶段按 done/ok 推进，完成 100%
+  let pct = 0;
+  if (task.status === "done") pct = 100;
+  else if (task.status === "executing" || task.status === "cancelled") {
+    const okCount = counts.ok || 1;
+    pct = Math.min(100, Math.round(((stats.done || 0) / okCount) * 100));
+  }
+  $("progress").style.width = pct + "%";
+
+  const box = $("error-box");
+  box.innerHTML = task.error
+    ? `<div class="error-box">${esc(task.error)}</div>`
+    : "";
+
+  // 按钮可用性由状态决定 —— 前端只是提示，真正的判定在后端
+  $("btn-create").disabled = ["pending", "planning", "executing"].includes(task.status);
+  $("btn-execute").disabled = task.status !== "planned";
+  $("btn-cancel").disabled = !["pending", "planning", "planned", "executing"].includes(task.status);
+}
+
+function renderItems(payload) {
+  state.total = payload.total;
+
+  $("toolbar").style.display = "flex";
+  $("pager").style.display = "flex";
+
+  const items = payload.items || [];
+  const from = payload.offset + 1;
+  const to = payload.offset + items.length;
+  $("page-info").textContent = payload.total ? `${from}–${to} / ${payload.total}` : "0 条";
+
+  const wrap = $("table-wrap");
+  if (!items.length) {
+    wrap.innerHTML = `<div class="empty">${esc(state.filter ? "该分类下没有条目" : "计划为空")}</div>`;
+  } else {
+    const rows = items.map((it) => `
+      <tr>
+        <td class="seq">${it.seq}</td>
+        <td class="src" title="${esc(it.src)}">${esc(it.src)}</td>
+        <td class="dst" title="${esc(it.dst)}">${esc(it.dst)}</td>
+        <td><span class="tag ${esc(it.status)}">${esc(it.status)}</span></td>
+        <td class="reason" style="color:var(--muted)">${esc(it.reason || "")}</td>
+      </tr>`).join("");
+
+    wrap.innerHTML = `
+      <table>
+        <thead>
+          <tr><th>#</th><th>源文件</th><th>目标路径</th><th>状态</th><th>原因</th></tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  }
+
+  $("btn-prev").disabled = payload.offset === 0;
+  $("btn-next").disabled = payload.offset + items.length >= payload.total;
+}
+
+/* ---------------- 数据加载 ---------------- */
+
+async function loadItems() {
+  if (!state.taskId) return;
+  const q = new URLSearchParams({ offset: state.offset, limit: PAGE_SIZE });
+  if (state.filter) q.set("status", state.filter);
+  try {
+    renderItems(await api(`/tasks/${state.taskId}/items?${q}`));
+  } catch (e) {
+    log("加载计划失败：" + e.message, "err");
+  }
+}
+
+async function refreshTask() {
+  if (!state.taskId) return;
+  let task;
+  try {
+    task = await api(`/tasks/${state.taskId}`);
+  } catch (e) {
+    log("查询状态失败：" + e.message, "err");
+    stopPolling();
+    return;
+  }
+
+  renderTask(task);
+
+  if (task.status !== state.lastStatus) {
+    const label = STATUS_TEXT[task.status] || task.status;
+    log(label, task.status === "failed" ? "err" : task.status === "done" ? "ok" : "");
+    if (task.status === "planned" || TERMINAL.includes(task.status)) {
+      state.offset = 0;
+      await loadItems();
+    }
+    state.lastStatus = task.status;
+  }
+
+  if (TERMINAL.includes(task.status)) stopPolling();
+}
+
+function startPolling() {
+  stopPolling();
+  state.lastStatus = null;
+  refreshTask();
+  state.timer = setInterval(refreshTask, 1000);
+}
+
+function stopPolling() {
+  if (state.timer) clearInterval(state.timer);
+  state.timer = null;
+}
+
+/* ---------------- 动作 ---------------- */
+
+async function createTask() {
+  const root = $("root").value.trim();
+  const instruction = $("instruction").value.trim();
+  const model = $("model").value.trim();
+  const apiKey = $("api-key").value.trim();
+
+  if (!root) { $("root").focus(); log("请先填写根目录", "err"); return; }
+  if (!instruction) { $("instruction").focus(); log("请先填写指令", "err"); return; }
+
+  localStorage.setItem("fa.root", root);
+  localStorage.setItem("fa.model", model);
+  // 只有勾选「记住」才落盘本地；否则不残留
+  if ($("remember-key").checked && apiKey) localStorage.setItem("fa.key", apiKey);
+  else localStorage.removeItem("fa.key");
+
+  $("btn-create").disabled = true;
+  try {
+    const data = await api("/tasks", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ instruction, root_path: root, model, api_key: apiKey || null }),
+    });
+    state.taskId = data.task_id;
+    state.filter = "";
+    state.offset = 0;
+    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.status === ""));
+    log(`已提交，task ${data.task_id}`);
+    startPolling();
+  } catch (e) {
+    log("提交失败：" + e.message, "err");
+    $("btn-create").disabled = false;
+  }
+}
+
+async function executeTask() {
+  if (!confirm("将按计划移动文件，且当前版本无法撤销。\n\n建议先在可重新生成的目录上试。确定执行？")) return;
+  $("btn-execute").disabled = true;
+  try {
+    await api(`/tasks/${state.taskId}/execute`, { method: "POST" });
+    log("已批准，开始执行");
+    startPolling();
+  } catch (e) {
+    log("执行失败：" + e.message, "err");
+  }
+}
+
+async function cancelTask() {
+  if (!confirm("确定取消这个任务？")) return;
+  try {
+    await api(`/tasks/${state.taskId}/cancel`, { method: "POST" });
+    log("已发送取消");
+    startPolling();
+  } catch (e) {
+    log("取消失败：" + e.message, "err");
+  }
+}
+
+/* ---------------- 事件绑定 ---------------- */
+
+$("btn-create").addEventListener("click", createTask);
+$("btn-execute").addEventListener("click", executeTask);
+$("btn-cancel").addEventListener("click", cancelTask);
+
+$("btn-prev").addEventListener("click", () => {
+  state.offset = Math.max(0, state.offset - PAGE_SIZE);
+  loadItems();
+});
+$("btn-next").addEventListener("click", () => {
+  state.offset += PAGE_SIZE;
+  loadItems();
+});
+
+document.querySelectorAll(".tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+    state.filter = tab.dataset.status;
+    state.offset = 0;
+    loadItems();
+  });
+});
+
+// Ctrl/Cmd + Enter 直接提交
+$("instruction").addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") createTask();
+});
+
+// 记住上次填的根目录与模型
+$("root").value = localStorage.getItem("fa.root") || "";
+$("model").value = localStorage.getItem("fa.model") || "deepseek-chat";
+
+// 只有用户勾过「记住」才会有存下来的 key
+const savedKey = localStorage.getItem("fa.key");
+if (savedKey) {
+  $("api-key").value = savedKey;
+  $("remember-key").checked = true;
+}
+
+// 服务端若已配置环境变量，提示用户可以留空
+fetch(API + "/health")
+  .then((r) => r.json())
+  .then((h) => {
+    if (h.key_configured) $("key-hint").textContent = "（服务端已配置，可留空）";
+  })
+  .catch(() => { /* 后端没起来时静默 */ });
+</script>
+</body>
+</html>

@@ -9,6 +9,12 @@ __pycache__/
 
 config.json
 agent.db
+# SQLite 的 WAL 模式会额外生成这两个文件，也是运行时数据
+agent.db-wal
+agent.db-shm
+*.db-wal
+*.db-shm
+*.db-journal
 
 
 .idea/
