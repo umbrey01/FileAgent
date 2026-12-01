@@ -14,7 +14,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import service
-from app.api import app
+from app.api import _public_base, app
 
 FAKE_PLAN = [
     {"src": "a.txt", "dst": "文档/a.txt", "action": "move", "status": "ok"},
@@ -27,6 +27,8 @@ FAKE_PLAN = [
 def client(tmp_path, monkeypatch):
     # 每个测试一个独立库，避免互相污染
     monkeypatch.setenv("AGENT_DB", str(tmp_path / "api.db"))
+    # 关掉启动横幅，否则 49 个测试会打印 49 遍
+    monkeypatch.setenv("FILEAGENT_QUIET", "1")
     with TestClient(app) as c:        # with 会触发 lifespan（建表）
         yield c
 
@@ -257,3 +259,24 @@ def test_api_key_is_never_persisted(client, tmp_path, monkeypatch):
         conn.close()
 
     assert secret not in "\n".join(dumped)
+
+
+# ------------------------------------------------------------ 启动横幅地址
+
+def test_public_base_defaults(monkeypatch):
+    for var in ("PUBLIC_URL", "PUBLIC_HOST", "PUBLIC_PORT"):
+        monkeypatch.delenv(var, raising=False)
+    assert _public_base() == "http://127.0.0.1:8000"
+
+
+def test_public_base_follows_host_port(monkeypatch):
+    monkeypatch.delenv("PUBLIC_URL", raising=False)
+    monkeypatch.setenv("PUBLIC_HOST", "192.168.1.10")
+    monkeypatch.setenv("PUBLIC_PORT", "8001")
+    assert _public_base() == "http://192.168.1.10:8001"
+
+
+def test_public_url_takes_precedence(monkeypatch):
+    monkeypatch.setenv("PUBLIC_URL", "https://files.example.com/")
+    monkeypatch.setenv("PUBLIC_PORT", "9999")
+    assert _public_base() == "https://files.example.com"

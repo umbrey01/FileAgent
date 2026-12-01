@@ -42,10 +42,54 @@ def get_db() -> str:
     return os.environ.get("AGENT_DB", "agent.db")
 
 
+def _public_base() -> str:
+    """拼出用户真正应该在浏览器里打开的地址。
+
+    为什么不能直接用 uvicorn 打印的地址：
+    - uvicorn 说 `0.0.0.0:8000`，那是"监听所有网卡"，不是可访问地址
+    - 容器内看到的端口永远是 8000，而宿主机可能映射成 8001
+
+    所以外部地址由环境变量显式提供：
+        PUBLIC_URL   完整地址，优先级最高（如 https://fileagent.example.com）
+        PUBLIC_PORT  宿主机端口（配合 PUBLIC_HOST，默认 127.0.0.1:8000）
+    """
+    explicit = os.environ.get("PUBLIC_URL", "").strip()
+    if explicit:
+        return explicit.rstrip("/")
+
+    host = os.environ.get("PUBLIC_HOST", "127.0.0.1").strip() or "127.0.0.1"
+    port = os.environ.get("PUBLIC_PORT", "8000").strip() or "8000"
+    return f"http://{host}:{port}"
+
+
+def _print_banner() -> None:
+    # 测试里每次进入 lifespan 都会打印一遍，太吵。用环境变量关掉，
+    # 而不是靠 "if 'pytest' in sys.modules" 这种隐式判断。
+    if os.environ.get("FILEAGENT_QUIET", "").strip().lower() in ("1", "true", "yes"):
+        return
+
+    base = _public_base()
+    bar = "=" * 56
+    # 用 print 而不是 logging：这行是给"人"看的，不该带时间戳和日志级别
+    print(
+        f"\n{bar}\n"
+        f"  FileAgent 已启动\n"
+        f"\n"
+        f"  浏览器打开   {base}/\n"
+        f"  接口文档     {base}/docs\n"
+        f"  健康检查     {base}/health\n"
+        f"\n"
+        f"  数据库       {get_db()}\n"
+        f"{bar}\n",
+        flush=True,
+    )
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     """服务启动时建表，保证第一个请求到达前表已经存在。"""
     store.init_schema(get_db())
+    _print_banner()
     yield
 
 

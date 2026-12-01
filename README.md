@@ -235,10 +235,24 @@ uv sync
 **浏览器**（推荐，页面里直接填 Key）：
 
 ```bash
-python -m uvicorn app.api:app --reload
+python -m app.server --reload
 ```
 
-打开 http://127.0.0.1:8000 ，接口文档在 http://127.0.0.1:8000/docs 。
+启动后会直接打印该访问的地址：
+
+```
+========================================================
+  FileAgent 已启动
+
+  浏览器打开   http://127.0.0.1:8000/
+  接口文档     http://127.0.0.1:8000/docs
+  健康检查     http://127.0.0.1:8000/health
+
+  数据库       agent.db
+========================================================
+```
+
+换端口：`python -m app.server --port 8001`，横幅会跟着变。
 
 **桌面**（Tkinter）：
 
@@ -256,7 +270,25 @@ python -m app.main
 docker compose up -d --build
 ```
 
-打开 http://127.0.0.1:8000 。停止：
+**启动后看日志就知道该打开哪个地址**：
+
+```bash
+docker compose logs api
+```
+
+```
+fileagent-api  |   浏览器打开   http://127.0.0.1:8000/
+```
+
+端口可以换。新建 `.env` 文件（compose 会自动读取）：
+
+```
+FILEAGENT_PORT=8001
+```
+
+`docker compose up -d` 之后横幅会显示 `http://127.0.0.1:8001/` —— 端口映射和横幅由同一个变量控制，不会对不上。
+
+停止：
 
 ```bash
 docker compose down      # 停容器，./data 里的数据库保留

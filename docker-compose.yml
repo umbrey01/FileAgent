@@ -12,14 +12,17 @@ services:
     image: fileagent:dev
     container_name: fileagent-api
 
-    # 宿主机 8000 → 容器 8000
-    # 左边是宿主机端口：改它能避免和本机已有的服务冲突
+    # 宿主机端口 → 容器端口
+    # 用变量是为了「改一处，映射和启动横幅同时变」：
+    #   FILEAGENT_PORT=8001 docker compose up -d
     ports:
-      - "8000:8000"
+      - "${FILEAGENT_PORT:-8000}:8000"
 
     environment:
       # 数据库落在卷里，容器删了重建数据还在
       AGENT_DB: /data/agent.db
+      # 启动横幅要显示的端口 = 宿主机端口（容器内永远是 8000）
+      PUBLIC_PORT: ${FILEAGENT_PORT:-8000}
       # 从宿主机环境变量透传；没设就是空字符串，此时页面里填 Key 也能用
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
 
