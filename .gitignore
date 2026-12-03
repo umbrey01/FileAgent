@@ -32,3 +32,7 @@ eval/plans/
 
 # 运行时数据：Docker 卷（SQLite 数据库）与本地生成的临时文件
 data/
+
+
+# 与本项目无关的本地目录
+roleforge/

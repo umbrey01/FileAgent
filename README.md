@@ -248,6 +248,10 @@ python start.py
 它会自动判断该用本地虚拟环境还是容器，等 `/health` 真正就绪后才打开浏览器，
 并把该访问的地址打印出来。Windows 下也可以直接双击 `start.bat`。
 
+**首次运行不需要手动准备环境**：仓库里不包含 `.venv`，脚本检测到缺少环境时会自动执行
+`uv sync`（需先安装 [uv](https://docs.astral.sh/uv/)）。不装 uv 也可以——
+装好并启动 [Docker Desktop](https://www.docker.com/products/docker-desktop/) 后，脚本会自动改用容器。
+
 | 参数 | 作用 |
 |---|---|
 | `--docker` | 强制用容器（可复现，首次需构建） |
@@ -265,9 +269,9 @@ python start.py
 git clone https://github.com/umbrey01/FileAgent.git
 cd FileAgent
 
-# 安装依赖（推荐 uv）
+# 安装依赖（推荐 uv；start.py / start.bat 首次运行也会自动执行这一步）
 uv sync
-# 或用 pip：pip install openai
+# 没有 uv 时用 pip：pip install fastapi "uvicorn[standard]" openai
 ```
 
 ### 2. 运行
