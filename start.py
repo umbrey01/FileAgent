@@ -77,6 +77,41 @@ def docker_available() -> bool:
         return False
 
 
+def ensure_local_env() -> Path | None:
+    """确保本地虚拟环境可用；必要时自动执行一次 uv sync。
+
+    为什么需要它：仓库里不包含 .venv（已 gitignore），所以任何人第一次
+    下载 zip 或 clone 之后，本地环境都是空的。如果只打印「请执行 uv sync」，
+    一键启动器就变成了「一键告诉你还差一步」——那还不如把它做完。
+
+    返回可用的解释器路径；uv 不存在或同步失败时返回 None。
+    """
+    python = venv_python()
+    if python and can_import(python, "fastapi"):
+        return python
+
+    uv = shutil.which("uv")
+    if uv is None:
+        say("[x] 没有 .venv，也没有找到 uv。二选一：")
+        say("      装 uv     https://docs.astral.sh/uv/getting-started/installation/")
+        say("      或启容器  安装并启动 Docker Desktop，然后重跑本脚本")
+        return None
+
+    say("[i] 首次运行：没有虚拟环境，自动执行 uv sync（约 30–60 秒）…")
+    result = subprocess.run([uv, "sync"], cwd=str(ROOT))
+    if result.returncode != 0:
+        say("[x] uv sync 失败，请检查上方报错（常见原因：网络、Python 版本 < 3.13）")
+        return None
+
+    python = venv_python()
+    if python and can_import(python, "fastapi"):
+        say("[i] 环境就绪")
+        return python
+
+    say("[x] uv sync 完成，但虚拟环境里仍缺 fastapi")
+    return None
+
+
 def wait_healthy(port: int, timeout: float) -> bool:
     """轮询 /health，直到服务真的能响应。
 
@@ -203,20 +238,22 @@ def main(argv: list[str] | None = None) -> int:
     if args.docker:
         return start_docker(args.port, browser)
     if args.local:
+        if ensure_local_env() is None:
+            return 1
         return start_local(args.port, browser)
 
     # 自动：本地优先（启动快），本地不可用再试容器
-    python = venv_python()
-    if python and can_import(python, "fastapi"):
+    # ensure_local_env 会按需自动 uv sync，所以全新下载的目录也能直接跑起来
+    if ensure_local_env() is not None:
         return start_local(args.port, browser)
 
-    say("[i] 本地环境未就绪，尝试容器")
+    say("[i] 本地环境不可用，尝试容器")
     if docker_available():
         return start_docker(args.port, browser)
 
     say("[x] 两条路都不通：")
-    say("    · 没有可用的 .venv     →  uv sync")
-    say("    · 也没有运行中的 Docker →  启动 Docker Desktop")
+    say("    · 本地：装 uv 后重跑本脚本，它会自动 uv sync")
+    say("    · 容器：安装并启动 Docker Desktop 后重跑本脚本")
     return 1
 
 
